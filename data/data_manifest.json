@@ -1,0 +1,52 @@
+{
+  "dataset_name": "UCI Online Retail (Dataset ID 352)",
+  "creator": "Daqing Chen, London South Bank University",
+  "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+  "doi": "10.24432/C5BW33",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "snapshot_date_utc": "2026-11-27",
+  "raw_archive": {
+    "filename": "online_retail.zip",
+    "size_bytes": 23715478,
+    "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+  },
+  "raw_workbook": {
+    "filename": "Online Retail.xlsx",
+    "size_bytes": 23715344,
+    "sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "raw_line_rows": 541909,
+    "raw_gross_sum_gbp": 9747747.93,
+    "exact_duplicate_line_rows_removed": 5268,
+    "deduplicated_line_rows": 536641,
+    "fractional_penny_line_rows_rounded_to_pence": 4,
+    "deduplicated_gross_sum_gbp": 9726006.95
+  },
+  "processed_files": {
+    "transactions_full_2010_2011.csv": {
+      "rows": 25900,
+      "date_min": "2010-12-01",
+      "date_max": "2011-12-09",
+      "merch_net_sum_gbp": 9772003.97,
+      "gross_invoice_sum_gbp": 9726006.95,
+      "non_merch_sum_gbp": -45997.02,
+      "sha256": "4dcbde73d3116afed1671b8a247986cffa25fc81f8e39e4b4fc64486821f03a9"
+    },
+    "transactions_baseline_2011_11.csv": {
+      "rows": 24885,
+      "date_min": "2010-12-01",
+      "date_max": "2011-11-30",
+      "merch_net_sum_gbp": 9331596.08,
+      "gross_invoice_sum_gbp": 9293305.89,
+      "sha256": "9b55ade3256bea30677939b63ba2247a9eb592681375e785ada0c086bef33ffb"
+    },
+    "transactions_batch_2011_12.csv": {
+      "rows": 1015,
+      "date_min": "2011-12-01",
+      "date_max": "2011-12-09",
+      "merch_net_sum_gbp": 440407.89,
+      "gross_invoice_sum_gbp": 432701.06,
+      "sha256": "ddae2b32837ccc2ab5af888a9ea0ed35ea6a5c3e357943980d5a4aa19cf564a9"
+    }
+  }
+}

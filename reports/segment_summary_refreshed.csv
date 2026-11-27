@@ -1,0 +1,9 @@
+segment_code,segment_name,action_priority,rule_summary,customer_count,customer_share_pct,valid_purchase_count,return_txn_count,avg_recency_days,gross_monetary,return_monetary,net_monetary,net_monetary_share_pct,avg_net_per_customer
+SEG-01,Champions,P1 - Retain Key Accounts,valid_orders >= 1 AND net_monetary > 0 AND R >= 4 AND F >= 4 AND M >= 4,847,19.37,10018,1959,11.00,5472766.71,-127823.09,5344943.62,64.67,6310.44
+SEG-02,Loyal Accounts,P2 - Account Expansion,valid_orders >= 1 AND net_monetary > 0 AND R >= 3 AND F >= 3 AND M >= 3 (not SEG-01),781,17.86,3723,660,39.60,1437222.36,-36228.89,1400993.47,16.95,1793.85
+SEG-03,Recent / Promising,P2 - Second-Order Onboarding,valid_orders >= 1 AND net_monetary > 0 AND R >= 4 (not SEG-01/SEG-02),532,12.17,919,112,15.60,419325.79,-171723.10,247602.69,3.00,465.42
+SEG-04,At-Risk High Value,P1 - Urgent Win-Back Review,valid_orders >= 1 AND net_monetary > 0 AND R <= 2 AND (F >= 4 OR M >= 4),272,6.22,1038,204,169.50,541709.52,-33870.76,507838.76,6.14,1867.05
+SEG-05,Cooling / Needs Attention,P3 - Mid-Cycle Follow-Up,valid_orders >= 1 AND net_monetary > 0 AND R == 3 (not SEG-02),717,16.40,1068,159,57.80,384704.82,-4008.40,380696.42,4.61,530.96
+SEG-06,Hibernating / Lapsed,P4 - Low-Cost Reactivation,valid_orders >= 1 AND net_monetary > 0 AND R <= 2 (not SEG-04),1171,26.78,1620,241,223.50,396409.21,-8846.85,387562.36,4.69,330.97
+SEG-07,Return-Offset / Net <= 0,P3 - Credit & Return Audit,valid_orders >= 1 AND net_monetary <= 0,14,0.32,16,17,139.80,85089.23,-85326.64,-237.41,-0.00,-16.96
+SEG-08,No Valid Purchase,P4 - Ledger Reconciliation Only,valid_orders == 0 (only returns or non-scoring records in window),38,0.87,0,31,,0.00,-3922.98,-3922.98,-0.05,-103.24

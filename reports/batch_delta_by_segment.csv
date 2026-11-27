@@ -1,0 +1,9 @@
+segment_code,segment_name,baseline_customers,refreshed_customers,delta_customers,baseline_net_gbp,refreshed_net_gbp,delta_net_gbp
+SEG-01,Champions,818,847,29,5160399.06,5344943.62,184544.56
+SEG-02,Loyal Accounts,766,781,15,1271969.25,1400993.47,129024.22
+SEG-03,Recent / Promising,584,532,-52,272964.73,247602.69,-25362.04
+SEG-04,At-Risk High Value,264,272,8,489309.97,507838.76,18528.79
+SEG-05,Cooling / Needs Attention,670,717,47,353503.68,380696.42,27192.74
+SEG-06,Hibernating / Lapsed,1178,1171,-7,383335.66,387562.36,4226.70
+SEG-07,Return-Offset / Net <= 0,13,14,1,-237.41,-237.41,0.00
+SEG-08,No Valid Purchase,38,38,0,-3920.03,-3922.98,-2.95

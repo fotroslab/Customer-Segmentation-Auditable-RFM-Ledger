@@ -1,0 +1,12 @@
+check,independent_value,engine_value,unit,variance,status
+Input rows,24885,24885,rows,0,PASS
+Eligible rows,20873,20873,rows,0,PASS
+Quarantined rows,4012,4012,rows,0,PASS
+Input parsed merchandise amount,933159608,933159608,pence,0,PASS
+Quarantined parsed merchandise amount,140427117,140427117,pence,0,PASS
+Valid purchases gross,822499956,822499956,pence,0,PASS
+Valid returns,-29767465,-29767465,pence,0,PASS
+Valid purchase plus return net,792732491,792732491,pence,0,PASS
+Customer net vs segment net,792732491,792732491,pence,0,PASS
+Customer rows vs segment count,4331,4331,rows,0,PASS
+Rows dated after as-of,0,0,rows,0,PASS

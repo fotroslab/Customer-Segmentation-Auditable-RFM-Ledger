@@ -1,0 +1,30 @@
+AUDITABLE RFM CUSTOMER SEGMENTATION
+
+Self-initiated portfolio concept / planned demo; not a client engagement.
+
+QUICK REVIEW
+
+1. Open RFM_Project_Walkthrough.pdf for the complete eight-page project guide: data, method, results, workbook, checks, limitations, and fair comparisons.
+2. Open RFM_Portfolio_Report.pdf for a concise three-page results overview.
+3. Open RFM_Project_Walkthrough_Cover.png or RFM_Portfolio_Preview.png for a visual cover. These are browser renderings of report pages, not Excel screenshots.
+4. Open Website/index.html in a browser and select either snapshot. The website is self-contained and works offline; it is not connected to a live data source.
+5. Open workbook/excel_rfm.xlsx in Microsoft Excel for the saved baseline. workbook/excel_rfm_refreshed_snapshot.xlsx is a separately generated later snapshot.
+
+IMPORTANT LIMITATIONS
+
+The data is historical public UCI Online Retail data. The figures are descriptive, not a live feed or campaign outcome. Power Query connections are not preinstalled in either workbook. The supplied queries require manual setup, and native Excel refresh and rendering have not been verified in the build environment. No PivotTable is included.
+
+DOCUMENTATION AND DATA
+
+- docs/DEPLOYMENT.md explains local viewing, sharing, and optional site publication. docs/GITHUB_UPLOAD_GUIDE.md covers the separate full technical repository.
+- docs/POWER_QUERY_AND_REFRESH_GUIDE.md gives the proposed Excel setup and validation steps.
+- docs/KPI_AND_SEGMENTATION_RULES.md and config/rfm_rules.json document the definitions.
+- data/DATA_PROVENANCE_AND_LICENSE.md and data/data_manifest.json document the source, adaptations, license, and hashes.
+- reports/INDEPENDENT_RECONCILIATION.md and reports/BATCH_DELTA.md summarize the accounting checks and comparison.
+- data/processed contains the baseline, December batch, and full public-source invoice CSVs. power_query contains the six separately supplied scripts.
+
+Keep the extracted folder structure intact. The separate full project package includes the Python source, automated tests, and additional technical evidence if a rebuild or deeper review is needed.
+
+SOURCE
+
+Chen, D. (2015). Online Retail. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33. Licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. The original dataset was adapted by removing identical source lines under a documented assumption, excluding selected service and charge codes from merchandise value, and aggregating the remaining transactions to invoice grain. Identical lines may be legitimate repeats. No endorsement by the source creator or UCI is implied.

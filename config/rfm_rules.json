@@ -1,0 +1,100 @@
+{
+  "project_id": "R01",
+  "project_title": "Auditable RFM Customer Segmentation & Refreshable Excel Workbook",
+  "default_as_of_date": "2011-11-30",
+  "refreshed_as_of_date": "2011-12-09",
+  "default_reporting_currency": "GBP",
+  "non_merchandise_stock_codes": [
+    "POST",
+    "DOT",
+    "M",
+    "m",
+    "C2",
+    "D",
+    "S",
+    "BANK CHARGES",
+    "AMAZONFEE",
+    "CRUK",
+    "B",
+    "PADS"
+  ],
+  "recency_score_rules_max_days_inclusive": [
+    {"score": 5, "max_days": 14, "label": "0 to 14 days"},
+    {"score": 4, "max_days": 30, "label": "15 to 30 days"},
+    {"score": 3, "max_days": 90, "label": "31 to 90 days"},
+    {"score": 2, "max_days": 180, "label": "91 to 180 days"},
+    {"score": 1, "max_days": null, "label": "181+ days"}
+  ],
+  "frequency_score_rules_min_orders_inclusive": [
+    {"score": 5, "min_orders": 8, "label": "8+ valid orders"},
+    {"score": 4, "min_orders": 4, "label": "4 to 7 valid orders"},
+    {"score": 3, "min_orders": 3, "label": "3 valid orders"},
+    {"score": 2, "min_orders": 2, "label": "2 valid orders"},
+    {"score": 1, "min_orders": 1, "label": "1 valid order"}
+  ],
+  "monetary_score_rules_min_net_gbp_inclusive": [
+    {"score": 5, "min_net_amount": 2000.0, "label": "GBP 2,000.00+"},
+    {"score": 4, "min_net_amount": 1000.0, "label": "GBP 1,000.00 to 1,999.99"},
+    {"score": 3, "min_net_amount": 500.0, "label": "GBP 500.00 to 999.99"},
+    {"score": 2, "min_net_amount": 250.0, "label": "GBP 250.00 to 499.99"},
+    {"score": 1, "min_net_amount": null, "label": "Below GBP 250.00 (incl. <= 0)"}
+  ],
+  "segment_definitions_ordered": [
+    {
+      "segment_code": "SEG-01",
+      "segment_name": "Champions",
+      "rule_summary": "valid_orders >= 1 AND net_monetary > 0 AND R >= 4 AND F >= 4 AND M >= 4",
+      "action_priority": "P1 - Retain Key Accounts",
+      "operational_note": "Recent (<=30d), frequent (>=4 orders), high net spend (>=GBP 1,000)."
+    },
+    {
+      "segment_code": "SEG-02",
+      "segment_name": "Loyal Accounts",
+      "rule_summary": "valid_orders >= 1 AND net_monetary > 0 AND R >= 3 AND F >= 3 AND M >= 3 (not SEG-01)",
+      "action_priority": "P2 - Account Expansion",
+      "operational_note": "Active within 90 days with steady repeat volume (>=3 orders, >=GBP 500 net)."
+    },
+    {
+      "segment_code": "SEG-03",
+      "segment_name": "Recent / Promising",
+      "rule_summary": "valid_orders >= 1 AND net_monetary > 0 AND R >= 4 (not SEG-01/SEG-02)",
+      "action_priority": "P2 - Second-Order Onboarding",
+      "operational_note": "Purchased within past 30 days with 1 to 3 orders or developing spend."
+    },
+    {
+      "segment_code": "SEG-04",
+      "segment_name": "At-Risk High Value",
+      "rule_summary": "valid_orders >= 1 AND net_monetary > 0 AND R <= 2 AND (F >= 4 OR M >= 4)",
+      "action_priority": "P1 - Urgent Win-Back Review",
+      "operational_note": "Inactive >90 days despite strong historical volume (>=4 orders or >=GBP 1,000 net)."
+    },
+    {
+      "segment_code": "SEG-05",
+      "segment_name": "Cooling / Needs Attention",
+      "rule_summary": "valid_orders >= 1 AND net_monetary > 0 AND R == 3 (not SEG-02)",
+      "action_priority": "P3 - Mid-Cycle Follow-Up",
+      "operational_note": "Last valid order 31 to 90 days ago; below Loyal frequency/spend threshold."
+    },
+    {
+      "segment_code": "SEG-06",
+      "segment_name": "Hibernating / Lapsed",
+      "rule_summary": "valid_orders >= 1 AND net_monetary > 0 AND R <= 2 (not SEG-04)",
+      "action_priority": "P4 - Low-Cost Reactivation",
+      "operational_note": "Inactive >90 days with 1 to 3 historical orders and <GBP 1,000 net spend."
+    },
+    {
+      "segment_code": "SEG-07",
+      "segment_name": "Return-Offset / Net <= 0",
+      "rule_summary": "valid_orders >= 1 AND net_monetary <= 0",
+      "action_priority": "P3 - Credit & Return Audit",
+      "operational_note": "Has >=1 valid purchase in window, but returns/cancellations fully offset or exceed spend."
+    },
+    {
+      "segment_code": "SEG-08",
+      "segment_name": "No Valid Purchase",
+      "rule_summary": "valid_orders == 0 (only returns or non-scoring records in window)",
+      "action_priority": "P4 - Ledger Reconciliation Only",
+      "operational_note": "Identified customer with returns from prior periods and zero valid purchases in window."
+    }
+  ]
+}

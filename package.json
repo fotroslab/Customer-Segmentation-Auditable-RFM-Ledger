@@ -1,0 +1,15 @@
+{
+  "name": "rfm-ledger-static-query-qa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional static syntax check for the supplied Power Query M scripts",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "check:m": "node src/check_m_syntax.cjs",
+    "check:browser": "node tests/browser_smoke.cjs"
+  },
+  "devDependencies": {
+    "@microsoft/powerquery-parser": "6.0.0",
+    "playwright": "1.57.0"
+  }
+}

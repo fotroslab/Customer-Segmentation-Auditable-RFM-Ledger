@@ -1,0 +1,9 @@
+Static Power Query grammar check, 2026-11-27
+v22.23.5
+PASS 00_Parameters.pq
+PASS 01_Transactions_Classified.pq
+PASS 02_CustomerFeatures.pq
+PASS 03_Exceptions.pq
+PASS 04_Reconciliation.pq
+PASS 05_CurrencyIsolation.pq
+Static syntax only: M/Excel execution and data parity remain unverified.

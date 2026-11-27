@@ -1,0 +1,5 @@
+Offline headless browser smoke check, 2026-11-27
+v22.23.5
+PASS offline Chromium: equal controls, desktop/mobile bounds and metric fit, charts, clicks, and keyboard snapshot switches.
+Temporary screenshot checked; no existing file overwritten.
+Not a full accessibility audit or a test of Excel / Power Query.
